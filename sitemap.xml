@@ -127,4 +127,25 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://bayforcebio.com/blog/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://bayforcebio.com/blog/how-to-clean-rodent-droppings-safely/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://bayforcebio.com/blog/hoarding-cleanup-what-to-expect/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>

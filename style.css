@@ -1750,3 +1750,26 @@ header nav a {
         text-align: center !important;
     }
 }
+
+/* Footer links on inner pages + readable lists in guides (2026-12-03) */
+footer .footer-inner a,
+.footer-info a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+footer .footer-inner a:hover,
+.footer-info a:hover {
+    color: #69b64c;
+}
+
+.service-detail-container ul {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    padding-left: 1.3rem;
+    margin: 0 0 1.2rem;
+}
+
+.service-detail-container li {
+    margin-bottom: 0.5rem;
+}
