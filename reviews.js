@@ -114,3 +114,22 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+
+/* BBB Accredited Business seal in the footer of every page that loads this script. */
+(function () {
+  var SEAL = '<a href="https://www.bbb.org/us/ca/rohnert-park/profile/cleaning-services/var-cal-cleaning-services-1116-971574/#sealclick" target="_blank" rel="nofollow"><img src="https://seal-goldengate.bbb.org/seals/blue-seal-280-80-bbb-971574.png" style="border: 0;" alt="Var-Cal Cleaning Services BBB Business Review" width="280" height="80" loading="lazy" /></a>';
+  function addSeal() {
+    var f = document.querySelector("footer");
+    if (!f || f.querySelector(".trust-badges")) return;
+    var d = document.createElement("div");
+    d.className = "trust-badges";
+    d.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin:18px 0;";
+    d.innerHTML = SEAL;
+    var img = d.querySelector("img");
+    if (img) { img.style.maxWidth = "100%"; img.style.height = "auto"; }
+    var info = f.querySelector(".footer-info");
+    if (info) f.insertBefore(d, info); else f.appendChild(d);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSeal);
+  else addSeal();
+})();
