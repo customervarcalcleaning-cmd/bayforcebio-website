@@ -1838,3 +1838,6 @@ footer .footer-inner a:hover,
 /* Trust badges (BBB, IICRC) */
 .trust-badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin:18px 0;}
 .trust-badges img{max-width:100%;height:auto;display:block;}
+.hero-badges{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px;}
+.hero-badges img{max-width:100%;height:auto;display:block;}
+@media (max-width:768px){.hero-badges{justify-content:center;}}
