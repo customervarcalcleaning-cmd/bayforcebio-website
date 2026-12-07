@@ -130,6 +130,19 @@
     var info = f.querySelector(".footer-info");
     if (info) f.insertBefore(d, info); else f.appendChild(d);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addSeal);
-  else addSeal();
+  function addHeroSeal() {
+    if (document.querySelector(".hero-badges")) return;
+    var t = document.querySelector(".service-page-hero .hero-trust, .hero .hero-trust");
+    if (!t) return;
+    var h = document.createElement("div");
+    h.className = "hero-badges";
+    h.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px;";
+    h.innerHTML = SEAL.replace(' loading="lazy"', "");
+    var im = h.querySelector("img");
+    if (im) { im.style.maxWidth = "100%"; im.style.height = "auto"; im.style.display = "block"; }
+    t.parentNode.insertBefore(h, t.nextSibling);
+  }
+  function run() { addSeal(); addHeroSeal(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
 })();
