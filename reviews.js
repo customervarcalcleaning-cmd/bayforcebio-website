@@ -3,6 +3,10 @@
 (function () {
   var REVIEWS = [
     {
+      name: "Adrian O.",
+      text: "Bay Force Bio helped my mom with removing several bags of trash from her home, and we really appreciated their help. They were professional, respectful, and easy to work with. They made the process much easier for her and treated her situation with care. I would definitely recommend them to anyone who needs help with a difficult cleanup."
+    },
+    {
       name: "Annabelle J.",
       text: "I highly recommend Bay Force Bio Cleaning. They are a very professional and friendly team who communicated each step as necessary. The house looks incredible after a very challenging atmosphere to work within. We are very grateful and will pass on your details to friends for future services."
     },
