@@ -1843,3 +1843,15 @@ footer .footer-inner a:hover,
 .header-seal img{height:64px;width:auto;display:block;}
 .header-seal + nav{margin-left:0;}
 @media (max-width:1100px){.header-seal{margin:0 auto;width:100%;justify-content:center;}.header-seal img{height:54px;}}
+
+/* Before & after gallery */
+.ba-gallery{padding:60px 20px;background:#f6f8f6;}
+.ba-intro{max-width:760px;margin:0 auto 28px;text-align:center;}
+.ba-gallery h2,.ba-gallery .section-label{text-align:center;}
+.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.ba-item{margin:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);}
+.ba-item img{width:100%;height:auto;display:block;}
+.ba-item figcaption{padding:10px 12px;font-size:.92rem;color:#444;}
+.ba-cta{text-align:center;margin-top:28px;}
+@media (max-width:900px){.ba-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.ba-grid{grid-template-columns:1fr;}}
