@@ -147,3 +147,37 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
 })();
+
+/* Before & after carousel */
+(function(){
+  function init(){
+    document.querySelectorAll('.ba-gallery .ba-grid').forEach(function(grid){
+      if(grid.parentNode.classList.contains('ba-carousel')) return;
+      var wrap=document.createElement('div'); wrap.className='ba-carousel';
+      grid.parentNode.insertBefore(wrap,grid); wrap.appendChild(grid);
+      var prev=document.createElement('button'), next=document.createElement('button');
+      prev.className='ba-nav ba-prev'; next.className='ba-nav ba-next';
+      prev.setAttribute('aria-label','Previous photos'); next.setAttribute('aria-label','Next photos');
+      prev.innerHTML='&#8249;'; next.innerHTML='&#8250;';
+      wrap.appendChild(prev); wrap.appendChild(next);
+      var dots=document.createElement('div'); dots.className='ba-dots'; wrap.parentNode.insertBefore(dots,wrap.nextSibling);
+      var items=grid.querySelectorAll('.ba-item');
+      function step(){ return items.length>1 ? items[1].offsetLeft-items[0].offsetLeft : grid.clientWidth; }
+      function perView(){ return Math.max(1,Math.round(grid.clientWidth/step())); }
+      function pages(){ return Math.max(1,items.length-perView()+1); }
+      function idx(){ return Math.round(grid.scrollLeft/step()); }
+      function draw(){
+        var n=pages(), i=Math.min(idx(),n-1);
+        if(dots.children.length!==n){ dots.innerHTML=''; for(var k=0;k<n;k++){ var d=document.createElement('button'); d.setAttribute('aria-label','Go to photo '+(k+1)); (function(k){d.onclick=function(){grid.scrollTo({left:k*step(),behavior:'smooth'});};})(k); dots.appendChild(d);} }
+        for(var k=0;k<dots.children.length;k++) dots.children[k].classList.toggle('on',k===i);
+        prev.disabled=grid.scrollLeft<=2; next.disabled=grid.scrollLeft>=grid.scrollWidth-grid.clientWidth-2;
+        dots.style.display=n>1?'flex':'none'; prev.style.display=next.style.display=n>1?'':'none';
+      }
+      prev.onclick=function(){ grid.scrollTo({left:Math.max(0,idx()-1)*step(),behavior:'smooth'}); };
+      next.onclick=function(){ grid.scrollTo({left:Math.min(pages()-1,idx()+1)*step(),behavior:'smooth'}); };
+      grid.addEventListener('scroll',function(){ window.requestAnimationFrame(draw); });
+      window.addEventListener('resize',draw); draw();
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
