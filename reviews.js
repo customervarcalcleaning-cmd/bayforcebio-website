@@ -187,7 +187,7 @@
    BF_PHONE_CLICK_LABEL is filled in once the "Website phone click" conversion
    action exists in the Bay Force Google Ads account. */
 (function () {
-  var BF_PHONE_CLICK_LABEL = "";
+  var BF_PHONE_CLICK_LABEL = "5xgbCOju2dIdEOi64u1E";
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
     if (!a || typeof window.gtag !== "function") return;
