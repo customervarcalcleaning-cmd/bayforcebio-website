@@ -1871,3 +1871,15 @@ footer .footer-inner a:hover,
 @media (max-width:560px){.ba-carousel .ba-item{flex-basis:86%;}.ba-prev{left:-6px;}.ba-next{right:-6px;}}
 .ba-carousel .ba-item img{aspect-ratio:923/1640;object-fit:contain;background:#eef2ef;}
 .ba-gallery .section-label{display:block;width:100%;max-width:none;margin-left:auto;margin-right:auto;text-align:center;}
+
+/* Mobile-only sticky call / estimate bar */
+.mobile-cta{display:none}
+@media (max-width:768px){
+  .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1000;
+    box-shadow:0 -2px 10px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom);background:#172126}
+  .mobile-cta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:54px;
+    padding:10px 8px;font-size:16px;font-weight:700;color:#fff;text-decoration:none;text-align:center;line-height:1.2}
+  .mobile-cta .mc-call{background:#2f6f22}
+  .mobile-cta .mc-est{background:#172126}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+}

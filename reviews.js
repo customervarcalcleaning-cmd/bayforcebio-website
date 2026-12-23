@@ -128,7 +128,7 @@
     var d = document.createElement("div");
     d.className = "trust-badges";
     d.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin:18px 0;";
-    d.innerHTML = SEAL;
+    d.innerHTML = SEAL + '<p style="width:100%;text-align:center;font-size:13px;margin:4px 0 0;">Bay Force Bio Cleaning is a sister company of Var-Cal Cleaning Services.</p>';
     var img = d.querySelector("img");
     if (img) { img.style.maxWidth = "100%"; img.style.height = "auto"; }
     var info = f.querySelector(".footer-info");
@@ -143,7 +143,7 @@
     d.innerHTML = SEAL.replace(' loading="lazy"', "");
     if (nav) nav.parentNode.insertBefore(d, nav); else h.appendChild(d);
   }
-  function run() { addSeal(); addHeaderSeal(); }
+  function run() { addSeal(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
 })();
@@ -180,4 +180,19 @@
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+
+/* Website phone click tracking (Google Ads secondary conversion).
+   Fires only when a visitor taps a tel: link. Page views never trigger it.
+   BF_PHONE_CLICK_LABEL is filled in once the "Website phone click" conversion
+   action exists in the Bay Force Google Ads account. */
+(function () {
+  var BF_PHONE_CLICK_LABEL = "";
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (!a || typeof window.gtag !== "function") return;
+    if (BF_PHONE_CLICK_LABEL) {
+      window.gtag("event", "conversion", { send_to: "AW-18483813736/" + BF_PHONE_CLICK_LABEL });
+    }
+  }, true);
 })();
