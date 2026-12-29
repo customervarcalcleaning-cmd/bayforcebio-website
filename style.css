@@ -1944,3 +1944,27 @@ footer .profile-links .pl-icons img {
     footer .profile-links .pl-title { margin-bottom: 6px; }
     footer > div, footer .footer-inner > div { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
 }
+
+/* Privacy link, privacy page and short estimate forms - 2026-12-29 */
+footer .footer-legal { width: 100%; flex-basis: 100%; text-align: center; margin: 6px 0 0; font-size: 13px; }
+footer .footer-legal a { color: #ffffff; text-decoration: underline; }
+.form-privacy { font-size: 13px; color: #555; margin: 10px 0 0; }
+.form-privacy a { color: #2f6f22; }
+.privacy-policy h1 { font-size: 2rem; margin-bottom: 6px; }
+.privacy-policy h2 { font-size: 1.25rem; margin: 22px 0 8px; }
+.privacy-policy p, .privacy-policy li { font-size: 1.02rem; line-height: 1.65; }
+.quick-estimate-section { padding: 48px 0; background: #f4f8f2; }
+.quick-estimate-section h2 { margin: 0 0 6px; }
+.quick-estimate { max-width: 720px; margin: 16px 0 0; display: flex; flex-direction: column; gap: 12px; }
+.quick-estimate .qe-row { display: flex; gap: 12px; }
+.quick-estimate label { flex: 1; display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; }
+.quick-estimate input, .quick-estimate textarea { font: inherit; font-weight: 400; padding: 11px 12px; border: 1px solid #c9d1c4; border-radius: 8px; background: #fff; min-height: 44px; }
+.quick-estimate .form-submit { align-self: flex-start; min-height: 46px; padding: 12px 26px; }
+.qe-success { max-width: 720px; margin-top: 16px; padding: 22px; border: 2px solid #4da934; border-radius: 12px; background: #fff; }
+@media (max-width: 600px) {
+  .quick-estimate .qe-row { flex-direction: column; }
+  .quick-estimate .form-submit { align-self: stretch; }
+}
+.quick-estimate-section .service-detail-container,
+.privacy-policy .service-detail-container { width: 90% !important; max-width: 900px; margin: 0 auto; }
+@media (max-width: 800px) { .quick-estimate-section { padding: 34px 0; } }

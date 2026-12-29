@@ -127,7 +127,7 @@
         <div class="brand">
             <a href="/">
                 <img src="/images/opt/bay-force-bio-logo.webp"
-                     alt="Bay Force Bio Cleaning">
+                     alt="Bay Force Bio Cleaning" width="800" height="269">
             </a>
         </div>
 
@@ -479,6 +479,32 @@
 </section>
 <!-- reviews:end -->
 
+<section class="quick-estimate-section" id="quick-estimate">
+    <div class="service-detail-container">
+        <h2>Get a Free Estimate</h2>
+        <p>Tell us a little about the property and we'll get back to you as soon as possible.</p>
+        <form class="quick-estimate" action="https://formspree.io/f/xgavkkqq" method="POST">
+            <input type="hidden" name="service" value="Rodent Contamination Cleanup">
+            <input type="hidden" name="page" value="/rodent-contamination-cleanup/">
+            <div class="qe-row">
+                <label>Name *<input type="text" name="name" autocomplete="name" required></label>
+                <label>Phone *<input type="tel" name="phone" autocomplete="tel" required></label>
+            </div>
+            <div class="qe-row">
+                <label>Email<input type="email" name="email" autocomplete="email"></label>
+                <label>Property City *<input type="text" name="city" autocomplete="address-level2" required></label>
+            </div>
+            <label>What's going on? *<textarea name="message" rows="3" required></textarea></label>
+            <button type="submit" class="form-submit">Request an Estimate</button>
+            <p class="form-privacy">By submitting, you agree to our <a href="/privacy-policy/">Privacy Policy</a>. We never sell your information.</p>
+        </form>
+        <div class="qe-success" role="status" aria-live="polite" tabindex="-1" hidden>
+            <h3>Thank you! Your request has been received.</h3>
+            <p>We'll contact you as soon as possible. Need help now? Call <a href="tel:+17073326075">(707) 332-6075</a>.</p>
+        </div>
+    </div>
+</section>
+
 <section class="service-page-cta">
 
     <div class="service-detail-container">
@@ -540,9 +566,11 @@
             <a href="https://www.facebook.com/profile.php?id=61596880695175" target="_blank" rel="noopener" aria-label="Bay Force Bio Cleaning on Facebook (opens in a new tab)" title="Facebook"><img src="/images/icons/facebook.svg" alt="Facebook" width="28" height="28" loading="lazy"></a>
         </div>
     </div>
+
+    <p class="footer-legal"><a href="/privacy-policy/">Privacy Policy</a></p>
 </footer>
 
-<script src="/reviews.js?v=20261222" defer></script>
+<script src="/reviews.js?v=20261229" defer></script>
 <div class="mobile-cta" role="region" aria-label="Contact Bay Force">
   <a href="tel:+17073326075" class="mc-call">Call (707) 332-6075</a>
   <a href="/#contact" class="mc-est">Free Estimate</a>

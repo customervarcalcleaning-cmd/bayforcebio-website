@@ -123,14 +123,13 @@
 (function () {
   var SEAL = '<a href="https://www.bbb.org/us/ca/rohnert-park/profile/cleaning-services/var-cal-cleaning-services-1116-971574/#sealclick" target="_blank" rel="nofollow"><img src="https://seal-goldengate.bbb.org/seals/blue-seal-280-80-bbb-971574.png" style="border: 0;" alt="Var-Cal Cleaning Services BBB Business Review" width="280" height="80" loading="lazy" /></a>';
   function addSeal() {
+    /* BBB seal removed 2026-12-29 until use on bayforcebio.com is confirmed with BBB; keep the sister-company note. */
     var f = document.querySelector("footer");
     if (!f || f.querySelector(".trust-badges")) return;
     var d = document.createElement("div");
     d.className = "trust-badges";
-    d.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin:18px 0;";
-    d.innerHTML = SEAL + '<p style="width:100%;text-align:center;font-size:13px;margin:4px 0 0;">Bay Force Bio Cleaning is a sister company of Var-Cal Cleaning Services.</p>';
-    var img = d.querySelector("img");
-    if (img) { img.style.maxWidth = "100%"; img.style.height = "auto"; }
+    d.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0;";
+    d.innerHTML = '<p style="width:100%;text-align:center;font-size:13px;margin:0;">Bay Force Bio Cleaning is a sister company of Var-Cal Cleaning Services.</p>';
     var info = f.querySelector(".footer-info");
     if (info) f.insertBefore(d, info); else f.appendChild(d);
   }
@@ -195,4 +194,36 @@
       window.gtag("event", "conversion", { send_to: "AW-18483813736/" + BF_PHONE_CLICK_LABEL });
     }
   }, true);
+})();
+
+/* Short estimate forms on service pages (2026-12-29): same Formspree endpoint and the same
+   "Form submit" Google Ads conversion as the home page form; fires only after Formspree accepts. */
+(function () {
+  function init() {
+    var forms = document.querySelectorAll("form.quick-estimate");
+    Array.prototype.forEach.call(forms, function (form) {
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var btn = form.querySelector("button[type=submit]");
+        var txt = btn ? btn.textContent : "";
+        if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+        fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
+          .then(function (r) {
+            if (!r.ok) throw new Error("bad");
+            if (typeof window.gtag === "function") {
+              window.gtag("event", "conversion", { send_to: "AW-18483813736/EUc2CN-muY0dEOi64u1E", value: 1.0, currency: "USD" });
+            }
+            form.reset(); form.hidden = true;
+            var ok = form.parentNode.querySelector(".qe-success");
+            if (ok) { ok.hidden = false; ok.focus({ preventScroll: true }); ok.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          })
+          .catch(function () {
+            alert("There was a problem sending your request. Please try again or call us at (707) 332-6075.");
+            if (btn) { btn.disabled = false; btn.textContent = txt; }
+          });
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
