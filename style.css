@@ -1883,3 +1883,43 @@ footer .footer-inner a:hover,
   .mobile-cta .mc-est{background:#172126}
   body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 }
+
+/* Footer profile links (Google, Yelp, Facebook) - 2026-12-28 */
+footer .profile-links {
+    width: 100%;
+    flex-basis: 100%;
+    text-align: center;
+    margin: 14px auto 6px;
+}
+footer .profile-links .pl-title {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+footer .profile-links .pl-icons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+footer .profile-links .pl-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.18);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+footer .profile-links .pl-icons a:hover,
+footer .profile-links .pl-icons a:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0,0,0,.25);
+}
+footer .profile-links .pl-icons img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
