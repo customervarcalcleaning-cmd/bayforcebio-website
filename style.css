@@ -1923,3 +1923,24 @@ footer .profile-links .pl-icons img {
     height: 24px;
     display: block;
 }
+
+/* Compact footer on phones - 2026-12-29 */
+@media (max-width: 768px) {
+    footer {
+        padding: 22px 16px !important;
+        gap: 10px !important;
+        line-height: 1.45;
+    }
+    footer .footer-inner { width: 100%; gap: 10px; }
+    footer .footer-brand { margin-bottom: 4px !important; gap: 3px !important; }
+    footer .footer-contact { margin: 0 !important; line-height: 1.6; }
+    footer .footer-contact span,
+    footer .footer-contact a { line-height: 1.6; }
+    footer .trust-badges { margin: 8px 0 !important; gap: 6px !important; }
+    footer .trust-badges img { max-height: 64px; width: auto !important; }
+    footer .trust-badges p { margin: 2px 0 0 !important; }
+    footer .footer-info { margin: 6px 0 0 !important; }
+    footer .profile-links { margin: 8px auto 2px; }
+    footer .profile-links .pl-title { margin-bottom: 6px; }
+    footer > div, footer .footer-inner > div { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+}
