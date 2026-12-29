@@ -204,6 +204,8 @@
     Array.prototype.forEach.call(forms, function (form) {
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
+        if (form.dataset.sending === "1") return; /* block double submits = no duplicate conversions */
+        form.dataset.sending = "1";
         var btn = form.querySelector("button[type=submit]");
         var txt = btn ? btn.textContent : "";
         if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
@@ -218,6 +220,7 @@
             if (ok) { ok.hidden = false; ok.focus({ preventScroll: true }); ok.scrollIntoView({ behavior: "smooth", block: "center" }); }
           })
           .catch(function () {
+            form.dataset.sending = "";
             alert("There was a problem sending your request. Please try again or call us at (707) 332-6075.");
             if (btn) { btn.disabled = false; btn.textContent = txt; }
           });
